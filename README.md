@@ -42,6 +42,13 @@ LMS2/
 ├── issue_log.txt        # log of currently issued books
 └── history_log.txt      # full issue history with timestamps
 ```
+## Getting code
+git clone git@github.com:kulbir3/LMS2.git
+cd LMS2
+
+## If you've already cloned it and just want the latest changes:
+git fetch origin
+git pull origin main
 
 ## Building
 
