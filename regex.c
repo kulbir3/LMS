@@ -22,7 +22,7 @@
       }
 
       int valid_name(const char *na){
-        return regex("^[A-Za-z][A-Za-z ]{1,}$", na);
+        return regex("^[A-Za-z][A-Za-z ]*$", na);
       }
 
       int valid_id(const char *Id){

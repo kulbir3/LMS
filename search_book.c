@@ -13,8 +13,10 @@
     char buf[256];
 
     printf("Book/genre to search: ");
-    getchar();
-    scanf("%[^\n]",bg);
+    if (!read_line(bg, sizeof(bg))) {
+        print_error("Search text is required.");
+        return;
+    }
 
     while(fgets(buf, sizeof(buf), ptr)){
       if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Author:%[^|]|Genre:%[^|]|Copies:%d",b.id, b.name, b.author, b.genre, &b.cpy) != 5){

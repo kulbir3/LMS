@@ -11,8 +11,8 @@ typedef struct book{
    long long number;
  }user;
  
-   book b;
-   user u;
+   extern book b;
+   extern user u;
 
       void add_book();
       void add_user();
@@ -31,4 +31,11 @@ typedef struct book{
       int valid_name(const char *na);
       int valid_id(const char *Id);
       int valid_genre(const char *ge);
+      int read_line(char *buffer, size_t size);
+      int read_int(const char *prompt, int *value);
+      void print_header(const char *title);
+      void print_success(const char *message);
+      void print_error(const char *message);
+      void clear_screen(void);
+      void pause_screen(void);
       #endif

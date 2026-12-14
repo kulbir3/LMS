@@ -6,11 +6,13 @@ void issue_book() {
     char buffer[50];
     char user_id[20];
     printf("Enter user id: ");
-    getchar();
-    scanf("%[^\n]",user_id);
+    if (!read_line(user_id, sizeof(user_id)) || !valid_id(user_id)) {
+        print_error("Enter a valid numeric user ID.");
+        return;
+    }
 
     if (!user_exists(user_id)) {
-        printf("User not found.\n");
+        print_error("User not found.");
         return;
     }
    
@@ -18,8 +20,10 @@ void issue_book() {
     char b_id[20];
     char buf[256];
     printf("\nEnter book id to issue: ");
-    getchar();
-    scanf("%[^\n]",b_id);
+    if (!read_line(b_id, sizeof(b_id)) || !valid_id(b_id)) {
+        print_error("Enter a valid numeric book ID.");
+        return;
+    }
 
     iss = fopen("Book.txt", "r");
     temp = fopen("temp.txt","w");

@@ -13,8 +13,20 @@
     int found = 0;
     char buf[256];
     printf("Enter ID to remove user: ");
-    getchar();
-    scanf("%[^\n]",id1);
+    if (!read_line(id1, sizeof(id1))) {
+        print_error("User ID is required.");
+        fclose(file);
+        fclose(file1);
+        remove("temp.txt");
+        return;
+    }
+    if (!valid_id(id1)) {
+        print_error("User ID must contain digits only.");
+        fclose(file);
+        fclose(file1);
+        remove("temp.txt");
+        return;
+    }
 
     while(fgets(buf, sizeof(buf), file)){
         if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Email:%[^|]|Number:%lld",u.id, u.user_name, u.email, &u.number) == 4){

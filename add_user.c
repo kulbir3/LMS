@@ -13,17 +13,21 @@
     ptr = fopen("user.txt","w");
     }
      printf("Enter User id: ");
-     getchar();
-     scanf("%[^\n]",u.id);
+     if (!read_line(u.id, sizeof(u.id))) {
+      print_error("User ID is required.");
+      fclose(ptr);
+      return;
+     }
      if(!valid_id(u.id)){
-      printf("Invalid id!\n");
+      print_error("User ID must contain digits only.");
+      fclose(ptr);
       return;
      }
 
     while(fgets(buf, sizeof(buf), ptr)){
       if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Email:%[^|]|Number:%lld",temp_id, temp_na, temp_em, &temp_num) == 4){
         if(strcmp(u.id, temp_id)==0){
-        printf("User id already exist!\n");
+        print_error("User ID already exists.");
         fclose(ptr);
         return;
       }
@@ -36,20 +40,27 @@
         return;
     }
     printf("Enter User name: ");
-    getchar();
-    scanf("%[^\n]",u.user_name);
+    if (!read_line(u.user_name, sizeof(u.user_name))) {
+      print_error("User name is required.");
+      fclose(file);
+      return;
+    }
     if(!valid_name(u.user_name)){
-      printf("Invalid name!\n");
+      print_error("Name must start with a letter and contain only letters and spaces.");
+      fclose(file);
       return;
     }
 
     ptr1 = fopen("user.txt","r");
     printf("Enter User email: ");
-    getchar();
-    scanf("%[^\n]",u.email);
+    if (!read_line(u.email, sizeof(u.email))) {
+      print_error("Email is required.");
+      fclose(ptr1);
+      return;
+    }
 
     if(!valid_email(u.email)){
-      printf("Invalid email!\n");
+      print_error("Enter a valid email, for example name@example.com.");
       fclose(ptr1);
       return;
     }
@@ -57,7 +68,7 @@
      while(fgets(buf, sizeof(buf), ptr1)){
       if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Email:%[^|]|Number:%lld",temp_id, temp_na, temp_em, &temp_num) == 4){
         if(strcmp(u.email, temp_em) == 0){
-        printf("User email already exist!\n");
+        print_error("Email already exists.");
         fclose(ptr1);
         return;
       }
@@ -66,10 +77,14 @@
   
     ptr2 = fopen("user.txt","r");
     printf("Enter User number: ");
-    scanf("%s",number);
+    if (!read_line(number, sizeof(number))) {
+      print_error("Phone number is required.");
+      fclose(ptr2);
+      return;
+    }
 
     if(!valid_num(number)){
-      printf("Invalid number!\n");
+      print_error("Phone number must be 10 digits and start with 9.");
       fclose(ptr2);
       return;
     }
@@ -77,7 +92,7 @@
     while(fgets(buf, sizeof(buf), ptr2)){
       if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Email:%[^|]|Number:%lld",temp_id, temp_na, temp_em, &temp_num) == 4){
         if(u.number == temp_num){
-        printf("User number already exist!\n");
+        print_error("Phone number already exists.");
         fclose(ptr2);
         return;
       }
@@ -87,5 +102,5 @@
     fprintf(file, "Id:%s|Name:%s|Email:%s|Number:%lld\n",u.id, u.user_name, u.email, u.number);
 
     fclose(file);
-    printf("User %s added successfully.....\n",u.user_name);
+    print_success("User added successfully.");
   }

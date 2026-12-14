@@ -2,11 +2,14 @@
 # include "myfunctions.h"
 
     void display_info(){
-        char choice, buf[256];
+        char choice[8], buf[256];
         printf("Enter b/B to display books or u/U to display users: ");
-        scanf(" %c",&choice);
+        if (!read_line(choice, sizeof(choice))) {
+            print_error("Choice is required.");
+            return;
+        }
 
-        if(choice == 'b' || choice == 'B'){
+        if(choice[0] == 'b' || choice[0] == 'B'){
             FILE *ptr = fopen("Book.txt","r");
             if(ptr == NULL){
                 printf("Error opening file!");
@@ -14,13 +17,13 @@
             }
             while(fgets(buf, sizeof(buf), ptr)){
                if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Author:%[^|]|Genre:%[^|]|Copies:%d",b.id, b.name ,b.author, b.genre, &b.cpy) != EOF){
-                printf("ID:%s Name:%s Author:%s Genre:%s Copies:%d\n",b.id, b.name, b.author, b.genre, b.cpy);
+                printf("ID:%-10s Name:%-20s Author:%-20s Genre:%-15s Copies:%d\n",b.id, b.name, b.author, b.genre, b.cpy);
                }
             }
             fclose(ptr);
 
       }
-             else if(choice == 'u' || choice == 'U'){
+             else if(choice[0] == 'u' || choice[0] == 'U'){
                 FILE *ptr1 = fopen("user.txt","r");
                 if(ptr1 == NULL){
                     printf("Error opening file!");

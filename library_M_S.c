@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include "myfunctions.h"
 
+book b;
+user u;
+
 typedef enum MenuChoice{
    Add_book = 1,
    Add_user,
@@ -20,14 +23,30 @@ int main(){
    int choice;
 
    while (1){
-      printf("\n <===Library Management System===>\n");
-      printf(" 1.Add book\n 2.Add user\n 3.Display_info\n 4.Issue book\n 5.Return book\n");
-      printf(" 6.Search book\n 7.Remove user \n 8.Search user\n");
-      printf(" 9.Exit\n");
-      printf("\nEnter your choice: ");
-      scanf("%d", &choice);
+      print_header("Library Management System");
+      printf("  1. Add book\n");
+      printf("  2. Add user\n");
+      printf("  3. Display information\n");
+      printf("  4. Issue book\n");
+      printf("  5. Return book\n");
+      printf("  6. Search book\n");
+      printf("  7. Remove user\n");
+      printf("  8. Search user\n");
+      printf("  9. Exit\n");
       printf("\n");
-      system("clear");
+
+      if (!read_int("Enter your choice", &choice)) {
+         if (choice == -1)
+            break;
+         print_error("Please enter a number from 1 to 9.");
+         pause_screen();
+         continue;
+      }
+      if (choice < 1 || choice > 9) {
+         print_error("Please enter a number from 1 to 9.");
+         pause_screen();
+         continue;
+      }
 
       MenuChoice menuChoice = (MenuChoice)choice;
 
@@ -69,12 +88,10 @@ int main(){
          break;
 
       default:
-         printf("Invalid choice!\n");
+         print_error("Invalid choice.");
       }
-      int c;
-      while ((c = getchar()) != '\n' && c != EOF);
-      printf("\nPress any key to continue.....");
-      getchar();
+      if (choice != exit_program)
+         pause_screen();
    }
 
    return 0;

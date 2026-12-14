@@ -16,9 +16,16 @@ void return_book() {
 
     char id1[20], uid[20];
     int found = 0;
-    printf("Enter book ID & Uid to return: ");
-    getchar();
-    scanf("%[^\n] %[^\n]",id1,uid);
+    printf("Enter book ID: ");
+    if (!read_line(id1, sizeof(id1)) || !valid_id(id1)) {
+        print_error("Enter a valid numeric book ID.");
+        return;
+    }
+    printf("Enter user ID: ");
+    if (!read_line(uid, sizeof(uid)) || !valid_id(uid)) {
+        print_error("Enter a valid numeric user ID.");
+        return;
+    }
 
     char buffer[50], buf[256];
     get_time(buffer, sizeof(buffer));

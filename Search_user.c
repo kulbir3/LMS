@@ -13,8 +13,14 @@
     char buf[256];
 
     printf("Enter Id to search: ");
-    getchar();
-    scanf("%[^\n]",id1);
+    if (!read_line(id1, sizeof(id1))) {
+        print_error("User ID is required.");
+        return;
+    }
+    if (!valid_id(id1)) {
+        print_error("User ID must contain digits only.");
+        return;
+    }
 
     while(fgets(buf, sizeof(buf), ptr)){
       if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Email:%[^|]|Number:%lld",u.id,u.user_name,u.email,&u.number) == 4){

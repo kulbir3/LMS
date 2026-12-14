@@ -1,12 +1,14 @@
 # include <stdio.h>
 # include <string.h>
+# include <stdlib.h>
+# include <errno.h>
 # include "myfunctions.h"
 
 void add_book(){
   FILE *ptr, *ptr1;
     int temp_cpy;
     char temp_na[30], temp_au[20],temp_ge[100];
-    char choice, buf[256], temp_id[20];
+    char buf[256], temp_id[20], copies[20];
    
     ptr1 = fopen("Book.txt","r");
     if(ptr1 == NULL){
@@ -14,17 +16,19 @@ void add_book(){
     }
   
      printf("Enter Book Id: ");
-     getchar();
-     scanf("%[^\n]",b.id);
+     if (!read_line(b.id, sizeof(b.id))) {
+      print_error("Book ID is required.");
+      return;
+     }
      if(!valid_id(b.id)){
-      printf("Invalid id!\n");
+      print_error("Book ID must contain digits only.");
       return;
      }
 
      while(fgets(buf, sizeof(buf), ptr1)){
       if(sscanf(buf, "Id:%[^|]|Name:%[^|]|Author:%[^|]|Genre:%[^|]|Copies:%d",temp_id, temp_na, temp_au, temp_ge, &temp_cpy) == 5){
         if(strcmp(b.id,temp_id)==0){
-          printf("Book id already exist!\n");
+          print_error("Book ID already exists.");
           fclose(ptr1);
           return;
        } 
@@ -38,36 +42,62 @@ void add_book(){
      }
      
      printf("Enter Book name: ");
-     getchar();
-     scanf("%[^\n]",b.name);
+     if (!read_line(b.name, sizeof(b.name))) {
+      print_error("Book name is required.");
+      fclose(ptr);
+      return;
+     }
      if(!valid_name(b.name)){
-      printf("Inavlid name!\n");
+      print_error("Book name must start with a letter and contain only letters and spaces.");
+      fclose(ptr);
       return;
      }
 
      printf("Enter Author name: ");
-     getchar();
-     scanf("%[^\n]",b.author);
+     if (!read_line(b.author, sizeof(b.author))) {
+      print_error("Author name is required.");
+      fclose(ptr);
+      return;
+     }
      if(!valid_name(b.author)){
-      printf("Invalid name!\n");
+      print_error("Author name must start with a letter and contain only letters and spaces.");
+      fclose(ptr);
       return;
      }
 
      printf("Enter Book genre: ");
-     getchar();
-     scanf("%[^\n]",b.genre);
+     if (!read_line(b.genre, sizeof(b.genre))) {
+      print_error("Genre is required.");
+      fclose(ptr);
+      return;
+     }
      if(!valid_genre(b.genre)){
-      printf("Invalid genre!\n");
+      print_error("Genre must start with a letter and contain only letters, spaces, and hyphens.");
+      fclose(ptr);
       return;
      }
 
      printf("Enter book copies: ");
-     scanf("%d",&b.cpy);
+     if (!read_line(copies, sizeof(copies))) {
+      print_error("Copies must be a whole number greater than zero.");
+      fclose(ptr);
+      return;
+     }
+     errno = 0;
+     char *copy_end;
+     long copy_count;
+     copy_count = strtol(copies, &copy_end, 10);
+     if (errno != 0 || *copy_end != '\0' || copy_count < 1 || copy_count > 100000) {
+      print_error("Copies must be a whole number greater than zero.");
+      fclose(ptr);
+      return;
+     }
+     b.cpy = (int)copy_count;
 
      fprintf(ptr, "Id:%s|Name:%s|Author:%s|Genre:%s|Copies:%d\n",b.id, b.name, b.author, b.genre, b.cpy);
 
      fclose(ptr);
-     printf("\nBook named %s added successfully.....\n",b.name);
+     print_success("Book added successfully.");
 
      }
     
