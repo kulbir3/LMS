@@ -99,9 +99,14 @@ Keep these files alongside the executable when running the application. Back the
 └── exit.c
 ```
 
+## Documentation
+
+- [User Guide](docs/user-guide.md) — setup, everyday workflows, and validation rules.
+- [Developer Guide](docs/developer-guide.md) — architecture, build targets, and text-file formats.
+
 ## Contributing
 
-Build the relevant interface with the commands above before submitting changes. The GTK target requires GTK 3 development packages; the console target does not.
+Build the relevant interface with the commands above before submitting changes. See the [Developer Guide](docs/developer-guide.md) for implementation notes.
 
 ## Author
 
