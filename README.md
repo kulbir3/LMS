@@ -1,45 +1,90 @@
 # Library Management System
 
-A console-based Library Management System written in C. It provides a menu-driven terminal interface for managing books and users, issuing and returning books, searching records, and viewing activity logs. Data is stored in plain text files.
+A lightweight library manager written in C, with a choice of a **terminal interface** or a **GTK 3 desktop app**. Add and search books, manage members, and track book loans—all backed by simple text files.
 
-## Features
+> **Choose your interface:** use the console for a minimal setup, or launch the desktop app for forms, searchable tables, and dialogs.
 
-- Polished terminal menu with clear success and error messages
-- Add books with ID, name, author, genre, and copy count
-- Add users with ID, name, email, and phone number
-- Display all books or users
-- Search books by name or genre
-- Search users by ID
-- Remove users
-- Issue and return books with automatic copy-count updates
-- Prevent duplicate book IDs, user IDs, emails, and phone numbers
-- Validate names, IDs, emails, phone numbers, genres, and copy counts
-- Record issue and return activity in `issue_log.txt` and `history_log.txt`
+## Get started
 
-## Tech Stack
+Clone the repository:
 
-- **Language:** C
-- **Storage:** plain text files (`Book.txt`, `user.txt`) with no database
-- **Validation:** POSIX regex (`<regex.h>`) and C input checks
-- **Build:** GNU Make and GCC
-- **Desktop UI:** GTK 3
-
-## Requirements
-
-- GCC
-- GNU Make
-- A POSIX-compatible terminal
-- GTK 3 development packages for the desktop UI
-
-## Project Structure
-
+```bash
+git clone https://github.com/kulbir3/LMS.git
+cd LMS
 ```
-.
-├── library_M_S.c      # main function and menu loop
-├── myfunctions.h      # structures and shared declarations
-├── ui.c               # terminal layout and input helpers
-├── gtk_lms.c          # GTK 3 desktop interface
-├── Makefile           # build and run commands
+
+### Option 1: Terminal
+
+Requires GCC and GNU Make.
+
+```bash
+make
+make run
+```
+
+### Option 2: GTK desktop app
+
+Requires GCC, GNU Make, GTK 3 development files, and `pkg-config`. On Debian or Ubuntu:
+
+```bash
+sudo apt install build-essential pkg-config libgtk-3-dev
+make ui
+make run-ui
+```
+
+## What you can do
+
+| Area | Actions |
+| --- | --- |
+| **Books** | Add books, browse the catalogue, and search by title or genre |
+| **Users** | Add members, search user records, and remove selected users |
+| **Loans** | Issue and return books; available copy counts update automatically |
+| **Validation** | Check IDs, names, email addresses, phone numbers, genres, and copy counts |
+| **Activity** | Keep current loans and issue/return history in log files |
+
+The desktop app groups these actions into **Books**, **Users**, and **Issue / Return** tabs. The console app offers the same core workflows through a numbered menu. Both interfaces use the same data files, so changes are available whichever interface you launch next.
+
+## Validation rules
+
+- Book and user IDs must contain digits only.
+- Names and author names must start with a letter and contain letters and spaces.
+- Genres must start with a letter and contain letters, spaces, and hyphens.
+- Email addresses must match the application's basic email format.
+- Phone numbers must contain 10 digits and start with `9`.
+- Book copy counts must be whole numbers from `1` to `100,000`.
+- Duplicate book IDs, user IDs, email addresses, and phone numbers are rejected.
+
+## Data and files
+
+Records are stored in the repository directory:
+
+| File | Contents |
+| --- | --- |
+| `Book.txt` | Book catalogue and available copy counts |
+| `user.txt` | User records |
+| `issue_log.txt` | Books currently on loan |
+| `history_log.txt` | Issue and return activity |
+
+Keep these files alongside the executable when running the application. Back them up before making manual edits.
+
+## Useful commands
+
+| Command | Purpose |
+| --- | --- |
+| `make` | Build the console app (`lms`) |
+| `make run` | Build, then launch the console app |
+| `make ui` | Build the GTK app (`lms-ui`) |
+| `make run-ui` | Build, then launch the GTK app |
+| `make clean` | Remove generated executables |
+
+## Project layout
+
+```text
+├── library_M_S.c      # Console menu
+├── gtk_lms.c          # GTK desktop interface
+├── ui.c               # Console UI and input helpers
+├── myfunctions.h      # Shared structures and declarations
+├── Makefile           # Build and run targets
 ├── add_book.c
 ├── add_user.c
 ├── issue.c
@@ -49,95 +94,14 @@ A console-based Library Management System written in C. It provides a menu-drive
 ├── remove_user.c
 ├── display_info.c
 ├── user_exist.c
-├── regex.c             # input validation helpers
-├── time.c              # timestamp helper
-├── exit.c
-├── Book.txt            # book records
-├── user.txt             # user records
-├── issue_log.txt        # log of currently issued books
-└── history_log.txt      # full issue history with timestamps
+├── regex.c            # Input validation
+├── time.c             # Timestamp helper
+└── exit.c
 ```
 
-## Getting the Code
+## Contributing
 
-```bash
-git clone git@github.com:kulbir3/LMS2.git
-cd LMS2
-```
-
-To update an existing clone:
-
-```bash
-git fetch origin
-git pull origin main
-```
-
-## Building
-
-Use the included Makefile:
-
-```bash
-make
-```
-
-Build the GTK desktop interface:
-
-```bash
-make ui
-```
-
-To build and run in one step:
-
-```bash
-make run
-```
-
-To launch the desktop interface:
-
-```bash
-make run-ui
-```
-
-## Running
-
-```bash
-make run
-```
-
-The program displays a numbered menu:
-
-```
-+========================================+
-| Library Management System              |
-+========================================+
-  1. Add book
-  2. Add user
-  3. Display information
-  4. Issue book
-  5. Return book
-  6. Search book
-  7. Remove user
-  8. Search user
-  9. Exit
-```
-
-Enter a number from `1` to `9` and follow the prompts. Records persist between runs in `Book.txt` and `user.txt`.
-
-To remove the compiled executable:
-
-```bash
-make clean
-```
-
-## Validation Rules
-
-- Book IDs and user IDs must be numeric.
-- Names and authors must start with a letter and contain only letters and spaces.
-- Genres must start with a letter and contain letters, spaces, and hyphens.
-- Emails must match a basic `name@example.com` pattern.
-- Phone numbers must be 10 digits starting with 9.
-- Book copy counts must be whole numbers greater than zero.
-- Duplicate IDs, emails, and phone numbers are rejected.
+Build the relevant interface with the commands above before submitting changes. The GTK target requires GTK 3 development packages; the console target does not.
 
 ## Author
 
